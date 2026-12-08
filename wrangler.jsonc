@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pao-whatsapp-chatbot",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "WHATSAPP_VERIFY_TOKEN": "pao-cad-matrix-verify-2026"
+  }
+}

@@ -1,0 +1,9 @@
+# Protect runtime logs, client conversations, and secrets from ever being committed
+conversations.json
+studio_data.json
+.env
+.env.*
+node_modules/
+.wrangler/
+.firebase/
+*.log

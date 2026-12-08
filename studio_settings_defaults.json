@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "channel_id": "UCAwYT6ZUKsZ9TwZ-_58NrSw",
+  "approver_authority": "George Waldo Diaz (CA DOI #0B81655)",
+  "general_defaults": {
+    "currency": "USD",
+    "units": "US_IMPERIAL",
+    "timezone": "America/Los_Angeles",
+    "languages": ["en-US", "es-US"]
+  },
+  "upload_defaults": {
+    "visibility": "unlisted_pending_licensed_review",
+    "category": "Education",
+    "license": "Standard YouTube License",
+    "title_prefix": "PAO Insurance Services | ",
+    "description_footer": "PAO Insurance Services / CAD Insurance Services | George W. Diaz (CA DOI #0B81655) | (818) 277-4991 | info@paoinsuranceservices.com",
+    "tags": ["PAO Insurance Services", "CAD Insurance Services", "Commercial Insurance", "COI", "Los Angeles", "Seguros Comerciales"],
+    "made_for_kids": false
+  },
+  "permissions_defaults": {
+    "owner": "autoinsurance4you@gmail.com",
+    "default_invite_role": "viewer_read_only",
+    "publish_requires_approver": true
+  },
+  "community_and_moderation_defaults": {
+    "comments_mode": "hold_potentially_inappropriate_for_review",
+    "block_links_in_comments": true,
+    "live_chat_mode": "subscribers_or_approved_only",
+    "moderators": ["autoinsurance4you@gmail.com"]
+  },
+  "creator_demographics": {
+    "collection_status": "opt_in_owner_only",
+    "notes": "Managed directly inside YouTube Studio Settings -> Creator demographics."
+  },
+  "agreements": {
+    "terms_acceptance_authority": "George Waldo Diaz (CA DOI #0B81655)",
+    "auto_accept_new_agreements": false,
+    "audit_ledger_path": "F:\\CAD_MATRIX\\_SYSTEM\\intake-ledger\\event_ledger.jsonl"
+  }
+}

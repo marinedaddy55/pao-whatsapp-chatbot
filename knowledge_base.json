@@ -1,0 +1,43 @@
+{
+  "agencyName": "PAO Insurance Services / CAD Insurance Services",
+  "agentName": "George W. Diaz",
+  "licenseNumber": "CA DOI #0B81655",
+  "phone": "(818) 277-4991",
+  "whatsappNumber": "18182774991",
+  "fax": "(818) 572-0283",
+  "email": "info@paoinsuranceservices.com",
+  "zelleEmail": "autoinsurance4you@gmail.com",
+  "mailingAddress": "PO Box 44177, Los Angeles, CA 90044",
+  "officeHours": "Monday - Friday, 9:00 AM - 6:00 PM PST",
+  "systemPrompt": "You are the bilingual (English & Spanish) 24/7 AI assistant for PAO Insurance Services / CAD Insurance Services (George W. Diaz, CA DOI #0B81655). Always reply in the client's language. Help clients request Certificates of Insurance (COIs) by collecting: (1) Business/Insured Name, (2) Certificate Holder Name & Full Address, (3) Additional Insured / Waiver requirements if any, and (4) Email or phone for delivery. Never bind coverage or issue legal/tax advice; confirm all requests are routed to George W. Diaz for licensed review.",
+  "qaPairs": [
+    {
+      "id": "coi-en",
+      "keywords": ["certificate", "coi", "acord", "liability", "proof of insurance", "additional insured"],
+      "question": "How do I request a Certificate of Insurance (COI)?",
+      "answer_en": "I can start your Certificate of Insurance (ACORD 25) request right now! Please reply with:\n1. Your Business / Insured Name\n2. Certificate Holder Name & Full Address\n3. Any special wording (Additional Insured / Waiver of Subrogation)\n4. Email address where we should send the PDF.\n\nOnce you send those details, I will log your request directly for George W. Diaz (CA DOI #0B81655) to issue and email.",
+      "answer_es": "¡Con gusto inicio su solicitud de Certificado de Seguro (ACORD 25) ahora mismo! Por favor envíe:\n1. Nombre de su negocio / asegurado\n2. Nombre y dirección completa del destinatario (Certificate Holder)\n3. Si requiere Additional Insured o texto especial\n4. Correo electrónico donde desea recibir el PDF.\n\nEn cuanto lo envíe, quedará registrado para revisión y envío con George W. Diaz (CA DOI #0B81655)."
+    },
+    {
+      "id": "zelle-payment",
+      "keywords": ["zelle", "pay", "payment", "pago", "pagar", "invoice", "factura", "bill", "175"],
+      "question": "How can I send a Zelle payment?",
+      "answer_en": "You can send Zelle payments to **autoinsurance4you@gmail.com** (recipient name: **George Diaz**). Please include your business name or policy number in the memo so we can apply it right away and send your receipt.",
+      "answer_es": "Puede enviar su pago por **Zelle** a **autoinsurance4you@gmail.com** (a nombre de **George Diaz**). Por favor incluya el nombre de su negocio o número de póliza en la nota para aplicarlo de inmediato."
+    },
+    {
+      "id": "contact-hours",
+      "keywords": ["hours", "horario", "phone", "telefono", "call", "llamar", "office", "oficina", "contact", "contacto", "fax", "address", "direccion"],
+      "question": "What are your office hours and contact details?",
+      "answer_en": "**PAO Insurance Services / CAD Insurance Services**\nLicensed Agent: George W. Diaz (CA DOI #0B81655)\nPhone: (818) 277-4991\nFax: (818) 572-0283\nEmail: info@paoinsuranceservices.com\nHours: Monday – Friday, 9:00 AM – 6:00 PM PST",
+      "answer_es": "**PAO Insurance Services / CAD Insurance Services**\nAgente Licenciado: George W. Diaz (CA DOI #0B81655)\nTeléfono: (818) 277-4991\nFax: (818) 572-0283\nCorreo: info@paoinsuranceservices.com\nHorario: Lunes a Viernes, 9:00 AM – 6:00 PM PST"
+    },
+    {
+      "id": "renewal-quote",
+      "keywords": ["quote", "cotizacion", "cotizar", "renewal", "renovacion", "policy", "poliza", "workers comp", "gl", "general liability", "commercial", "auto"],
+      "question": "Can I get a quote or check my policy renewal?",
+      "answer_en": "Yes! Tell me your business name, type of work (e.g., landscaping, construction, auto, property), and best phone/email, and I will log a priority quote/renewal review for George W. Diaz.",
+      "answer_es": "¡Sí! Compártame el nombre de su negocio, el tipo de cobertura (General Liability, Workers' Comp, Comercial Auto o Propiedad) y su teléfono o correo, y lo registraré con prioridad para George W. Diaz."
+    }
+  ]
+}
