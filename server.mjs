@@ -448,6 +448,23 @@ function renderStudioUI(kb, hostUrl) {
   </div>
 
   <div class="card">
+    <h2>Two-Path Channel Architecture &amp; Embedded Live Chatbot</h2>
+    <div class="grid3" style="margin-bottom:12px;">
+      <div style="background:#0f172a;border:1px solid #1e3a8a;border-radius:10px;padding:12px;">
+        <div style="color:#38bdf8;font-weight:700;font-size:13px;margin-bottom:4px;">PATH 1 · SANDMAN (PRIVATE / LOCAL &amp; SECURITY)</div>
+        <div style="font-size:12px;color:#cbd5e1;line-height:1.5;">Operator-only local control on <code>Freedom_Fighter</code>. Read-only <code>F:\1 - CLIENTS</code> search, SHA-256 ledger logging, IP/port security, never exposed to public clients.<br>
+        <a class="btn btn-blue" style="margin-top:8px;" href="/jarvis">Open Sandman / J.A.R.V.I.S. HUD</a></div>
+      </div>
+      <div style="background:#0f172a;border:1px solid #14532d;border-radius:10px;padding:12px;">
+        <div style="color:#4ade80;font-weight:700;font-size:13px;margin-bottom:4px;">PATH 2 · PUBLIC (CLIENT-FACING CHATBOT)</div>
+        <div style="font-size:12px;color:#cbd5e1;line-height:1.5;">Zero-PII public bilingual (EN/ES) assistant for COI intake, Zelle info &amp; quotes. Packaged for Cloudflare Workers, Firebase Hosting, WhatsApp, Telegram &amp; Alexa.<br>
+        <a class="btn btn-green" style="margin-top:8px;" href="/" target="_blank">Open Public Chat Fullscreen</a></div>
+      </div>
+    </div>
+    <iframe src="/" style="width:100%;height:340px;border:1px solid #334155;border-radius:10px;background:#0b1220;" title="Embedded PAO Chatbot"></iframe>
+  </div>
+
+  <div class="card">
     <h2>Compiled Multi-Channel Analytics Report</h2>
     <div class="kpi">
       <div><b>${convs.length}</b><span>Total Bot Chats</span></div>
