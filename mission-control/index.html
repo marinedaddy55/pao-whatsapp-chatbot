@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mission Control | PAO / CAD</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/mission-control/styles.css">
+  <script src="/mission-control/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <aside class="sidebar">
+    <a class="brand" href="/mission-control" aria-label="Mission Control home">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span>PAO / CAD<span class="eyebrow">OPERATIONS</span></span>
+    </a>
+    <div class="eyebrow nav-label">WORKSPACE</div>
+    <nav aria-label="Workspace">
+      <a class="selected" href="#main" aria-current="page"><span aria-hidden="true">01</span> Overview</a>
+      <a href="#missions"><span aria-hidden="true">02</span> Mission board</a>
+      <a href="#activity"><span aria-hidden="true">03</span> Activity</a>
+    </nav>
+    <div class="eyebrow nav-label">LAUNCHPAD</div>
+    <nav aria-label="Launchpad">
+      <a href="/jarvis">J.A.R.V.I.S. <span aria-hidden="true">&nearr;</span></a>
+      <a href="/studio">Channel Studio <span aria-hidden="true">&nearr;</span></a>
+      <a href="/admin">Admin &amp; QR <span aria-hidden="true">&nearr;</span></a>
+      <a href="/">Bilingual chat <span aria-hidden="true">&nearr;</span></a>
+    </nav>
+    <div class="sidebar-note">
+      <span class="dot" aria-hidden="true"></span><strong>Local workspace</strong>
+      <p>Your tools, one place.<br>No cloud deployment controls.</p>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <div class="breadcrumb">WORKSPACE <span>/</span> OVERVIEW</div>
+      <span class="badge" id="connection" role="status">Connecting</span>
+    </header>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow accent">YOUR OPERATIONS, IN FOCUS</div>
+        <h1 id="page-title">Mission Control<span class="accent">.</span></h1>
+        <p>See what matters. Move the next mission forward.</p>
+      </div>
+      <div class="refresh-area">
+        <button id="refresh" type="button">Refresh status <span aria-hidden="true">&orarr;</span></button>
+        <span id="updated">Waiting for local server</span>
+      </div>
+    </section>
+    <noscript><p class="error">Enable JavaScript to load status and use the mission board. The launchpad links still work.</p></noscript>
+    <p id="status-error" class="error" role="alert" hidden></p>
+    <section class="metrics" aria-label="Local activity totals">
+      <article class="metric"><span class="eyebrow">CHATS RECORDED</span><strong id="count-conversations">--</strong><span>Current local history</span></article>
+      <article class="metric"><span class="eyebrow">CHATS TODAY</span><strong id="count-today">--</strong><span>Since midnight UTC</span></article>
+      <article class="metric"><span class="eyebrow">STAGED POSTS</span><strong id="count-posts">--</strong><span>Saved in Channel Studio</span></article>
+      <article class="metric"><span class="eyebrow">UNREAD NOTICES</span><strong id="count-unread">--</strong><span>Local notifications</span></article>
+    </section>
+    <section class="panel missions" id="missions" aria-labelledby="missions-title">
+      <div class="section-heading">
+        <div><div class="eyebrow accent">MAKE IT HAPPEN</div><h2 id="missions-title">Mission board</h2></div>
+        <span class="badge" id="mission-count">0 open</span>
+      </div>
+      <p class="muted">Personal tasks saved only in this browser. No customer details or secrets.</p>
+      <p id="task-error" class="error" role="alert" hidden></p>
+      <button type="button" id="reset-tasks" class="danger" hidden>Reset unreadable task board</button>
+      <form id="task-form">
+        <div class="title-field"><label for="task-title">Next mission</label><input id="task-title" name="title" maxlength="160" required placeholder="What needs to move forward?" autocomplete="off"></div>
+        <div><label for="task-priority">Priority</label><select id="task-priority" name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></div>
+        <button class="primary" type="submit">+ Add mission</button>
+      </form>
+      <div class="board">
+        <section class="column" aria-labelledby="queued-heading">
+          <h3 id="queued-heading"><span class="column-dot queued"></span> Queued <span id="queued-count" class="column-count">0</span></h3>
+          <div id="queued-tasks" class="task-list"></div>
+        </section>
+        <section class="column" aria-labelledby="active-heading">
+          <h3 id="active-heading"><span class="column-dot active"></span> In progress <span id="active-count" class="column-count">0</span></h3>
+          <div id="active-tasks" class="task-list"></div>
+        </section>
+        <section class="column" aria-labelledby="done-heading">
+          <h3 id="done-heading"><span class="column-dot done"></span> Complete <span id="done-count" class="column-count">0</span></h3>
+          <div id="done-tasks" class="task-list"></div>
+        </section>
+      </div>
+      <p id="task-announcement" class="sr-only" role="status"></p>
+    </section>
+    <div class="lower-grid">
+      <section class="panel" aria-labelledby="systems-title">
+        <div class="section-heading"><h2 id="systems-title">System pulse</h2><span class="eyebrow">LOCAL NODE</span></div>
+        <dl class="runtime">
+          <div><dt>Server uptime</dt><dd id="uptime">--</dd></div>
+          <div><dt>Process memory</dt><dd id="memory">--</dd></div>
+          <div><dt>Runtime</dt><dd id="node-version">--</dd></div>
+        </dl>
+        <h3>Channel configuration</h3>
+        <p class="muted small">Configuration is not a connection or delivery check.</p>
+        <div id="integrations"><p class="empty">Waiting for local status.</p></div>
+      </section>
+      <section class="panel" id="activity" aria-labelledby="activity-title">
+        <div class="section-heading"><h2 id="activity-title">Activity feed</h2><span class="eyebrow">LATEST 12</span></div>
+        <p class="muted small">Saved local events. Message contents and client identities are not shown.</p>
+        <ol id="activity-list" class="activity-list"><li class="empty">Waiting for local activity.</li></ol>
+      </section>
+    </div>
+    <footer><span>PAO / CAD &nbsp; / &nbsp; MISSION CONTROL</span><span>Status refreshes every 30 seconds while visible.</span></footer>
+  </main>
+</body>
+</html>
