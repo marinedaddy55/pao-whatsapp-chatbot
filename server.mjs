@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { handleMissionControl } from './mission-control.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
@@ -200,6 +201,7 @@ function renderChatUI(kb) {
     <button class="btn" id="voiceToggle" onclick="toggleAutoSpeak()" title="Speak bot replies aloud">🔊 Voice: ON</button>
     <a class="btn btn-wa" href="https://wa.me/${kb.whatsappNumber}?text=Hello%20PAO%20Insurance%20Services" target="_blank">WhatsApp</a>
     <a class="btn" href="/studio">Channel Studio</a>
+    <a class="btn" href="/mission-control">Mission Control</a>
     <a class="btn" href="/admin">Admin &amp; QR</a>
   </div>
 </header>
@@ -317,6 +319,7 @@ function renderAdminUI(kb, hostUrl) {
       <h1>PAO / CAD Insurance Chatbot Dashboard</h1>
       <div style="color:#94a3b8;font-size:13px;">${kb.agentName} (${kb.licenseNumber}) · Auto-logging to CAD Matrix Ledger</div>
     </div>
+    <a class="btn" href="/mission-control">Mission Control</a>
     <a class="btn" href="/">Open Live Chat UI</a>
   </div>
 
@@ -443,6 +446,7 @@ function renderStudioUI(kb, hostUrl) {
       <button class="btn btn-blue" onclick="askStudio()">✨ Ask Studio</button>
       <button class="btn" onclick="document.getElementById('notifCard').scrollIntoView({behavior:'smooth'})">🔔 Notifications (${unreadNotifs})</button>
       <a class="btn" href="/admin">Admin &amp; QR</a>
+      <a class="btn" href="/mission-control">Mission Control</a>
       <a class="btn" href="/">Live Chat</a>
     </div>
   </div>
@@ -617,6 +621,7 @@ function renderJarvisUI(kb) {
   <div class="nav">
     <button id="wakeBtn" class="btn" onclick="toggleWake()">Wake Word: OFF</button>
     <a class="btn" href="/studio">Studio</a>
+    <a class="btn" href="/mission-control">Mission Control</a>
     <a class="btn" href="/admin">Admin</a>
     <a class="btn" href="/">Chat</a>
   </div>
@@ -727,6 +732,7 @@ document.getElementById('f').addEventListener('submit', e => {
 }
 
 const server = http.createServer(async (req, res) => {
+  if (handleMissionControl(req, res)) return;
   const url = new URL(req.url, `http://${req.headers.host || '127.0.0.1:' + PORT}`);
   const proto = req.headers['x-forwarded-proto'] || 'http';
   const hostUrl = `${proto}://${req.headers.host || '127.0.0.1:' + PORT}`;
@@ -920,5 +926,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`PAO WhatsApp & Voice Chatbot running on http://0.0.0.0:${PORT}`);
+  console.log(`PAO WhatsApp & Voice Chatbot running on http://0.0.0.0:${server.address().port}`);
 });
